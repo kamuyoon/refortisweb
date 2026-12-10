@@ -31,7 +31,7 @@
     .nav { padding:18px 20px !important; }
     .px { padding-left:20px !important; padding-right:20px !important; }
     .sect { padding-top:72px !important; padding-bottom:72px !important; padding-left:20px !important; padding-right:20px !important; }
-    .grid-2, .grid-2b, .grid-3, .grid-2c, .form-grid, .data-grid { grid-template-columns:1fr !important; gap:16px !important; }
+    .grid-2, .grid-2b, .grid-3, .grid-2c, .form-grid, .data-grid, .feat-grid { grid-template-columns:1fr !important; gap:16px !important; }
     .coach-photo { position:static !important; max-width:320px; margin:0 auto 8px; }
     .form-grid { padding:28px 22px !important; }
     .sect-head { margin-bottom:44px !important; }
@@ -47,7 +47,7 @@
   .grid-sticky { display:grid; grid-template-columns:0.82fr 1.18fr; gap:72px; align-items:start; }
   .sticky-head { position:sticky; top:132px; }
   .case-card { display:grid; grid-template-columns:1fr 0.72fr; gap:36px; align-items:center; }
-  .m-card { display:grid; grid-template-columns:1fr 1.05fr; gap:34px; align-items:center; }
+  .m-card { display:grid; grid-template-columns:1.5fr 0.8fr; gap:34px; align-items:center; }
   .ba-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
   .shot { width:100%; display:block; border-radius:10px; border:1px solid #2a2a2a; }
   @media (max-width: 860px) {
@@ -80,6 +80,7 @@
   .phone-fx { position:absolute; inset:-6% -12%; background:radial-gradient(closest-side, rgba(13,148,136,0.22), transparent 72%); filter:blur(6px); pointer-events:none; }
   .phone { position:relative; width:294px; aspect-ratio:9/19.3; background:#050505; border:2px solid #2b2b2b; border-radius:44px; padding:11px; box-shadow:0 40px 90px rgba(0,0,0,0.6), inset 0 0 0 2px #000; animation:floaty 6s ease-in-out infinite; will-change:transform; }
   .phone-screen { position:relative; width:100%; height:100%; background:#0d1117; border-radius:34px; overflow:hidden; }
+  .p-shot { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center; display:block; }
   .phone-notch { position:absolute; top:11px; left:50%; transform:translateX(-50%); width:96px; height:26px; background:#000; border-radius:16px; z-index:6; }
   .p-status { position:absolute; top:0; left:0; right:0; height:44px; display:flex; align-items:center; justify-content:space-between; padding:14px 22px 0; font-size:12px; font-weight:600; color:#e6edf3; z-index:5; }
   .p-view { position:absolute; inset:0; padding:52px 16px 16px; opacity:0; transform:translateY(10px) scale(.985); transition:opacity .45s ease, transform .45s ease; pointer-events:none; overflow:hidden; }
@@ -149,7 +150,7 @@
       <div class="nav-links" style="display:flex;align-items:center;gap:34px;font-size:13px;font-weight:600;color:#d4d4d4;letter-spacing:0.03em;text-transform:uppercase">
         <a href="#coach" style="color:#d4d4d4">코치 소개</a>
         <a href="#method" style="color:#d4d4d4">방법론</a>
-        <a href="#data" style="color:#d4d4d4">데이터</a>
+        <a href="#app" style="color:#d4d4d4">기능</a>
         <a href="#results" style="color:#d4d4d4">회원 사례</a>
         <a href="#pricing" style="color:#d4d4d4">가격</a>
         <a href="#platform" style="color:#d4d4d4">코치 구독</a>
@@ -168,10 +169,11 @@
       <canvas id="hero-fx" style="position:absolute;inset:0;z-index:1;pointer-events:none"></canvas>
 
       <div class="px" style="position:relative;z-index:2;max-width:1320px;margin:0 auto;height:100%;padding:0 40px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:72px;animation:fadeUp 0.9s ease-out both">
+        <div style="font-family:ui-monospace,monospace;font-size:12px;color:#2dd4bf;letter-spacing:0.14em;margin-bottom:18px">REHAB · STRENGTH COACHING</div>
         <h1 style="font-family: 'Inter',sans-serif; font-weight: 900; letter-spacing: -0.03em; line-height: 1.04; margin: 0 0 22px; color: #ffffff; text-wrap: pretty; max-width: 720px; font-size: clamp(46px, 5.2vw, 66px)">
           임상처럼 보고, <br>데이터로 설계합니다.
         </h1>
-        <p style="font-size:16px;line-height:1.7;color:#d4d4d4;max-width:440px;margin:0 0 32px">임상 평가와 스트렝스 프로그래밍을 하나의 시스템으로 연결합니다. 물리치료사이자 파워리프팅 국내기록 보유자가 설계한 <br>코칭 시스템입니다.
+        <p style="font-size:16px;line-height:1.7;color:#d4d4d4;max-width:460px;margin:0 0 32px">임상 평가와 스트렝스 프로그래밍을 하나로 묶은 코칭 시스템. 물리치료사이자 파워리프팅 국내기록 보유자가 직접 설계하고, 직접 코칭합니다.
         </p>
         <div style="display:flex;gap:12px;flex-wrap:wrap">
           <a href="#contact" style="background:#ffffff;color:#0a0a0a;padding:15px 28px;border-radius:100px;font-size:14px;font-weight:700">상담 신청</a>
@@ -205,165 +207,165 @@
           <h3 style="font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-0.02em;font-size:24px;margin:0 0 14px;color:#ffffff">임상 평가</h3>
           <p style="font-size:15px;line-height:1.75;color:#a3a3a3;margin:0;max-width:520px">레드/옐로 플래그 스크리닝과 통증 기전 분류를 기반으로, 평가로 시작합니다.</p>
         </div>
-        <div class="m-card" style="background:#161616;border:1px solid #2a2a2a;border-radius:18px;padding:44px 42px">
-          <div>
-            <div style="font-family:'Inter',sans-serif;font-weight:900;letter-spacing:-0.03em;font-size:14px;color:#0d9488;margin-bottom:20px">02</div>
-            <h3 style="font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-0.02em;font-size:24px;margin:0 0 14px;color:#ffffff">스트렝스 프로그래밍</h3>
-            <p style="font-size:15px;line-height:1.75;color:#a3a3a3;margin:0">RPE 기반 e1RM 산출과 블록 주기화 — 헬스장 수준을 넘는 체계로 강해집니다.</p>
-          </div>
-          <img class="shot" src="assets/data-e1rm.png" alt="스쿼트 · 벤치프레스 · 데드리프트 e1RM 추이 그래프" loading="lazy">
+        <div style="background:#161616;border:1px solid #2a2a2a;border-radius:18px;padding:44px 42px">
+          <div style="font-family:'Inter',sans-serif;font-weight:900;letter-spacing:-0.03em;font-size:14px;color:#0d9488;margin-bottom:20px">02</div>
+          <h3 style="font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-0.02em;font-size:24px;margin:0 0 14px;color:#ffffff">스트렝스 프로그래밍</h3>
+          <p style="font-size:15px;line-height:1.75;color:#a3a3a3;margin:0;max-width:560px">RPE 기반 e1RM 산출과 블록 주기화. 삼대 합계·체중 대비 지표까지, 헬스장 수준을 넘는 체계로 강해집니다.</p>
         </div>
-        <div class="m-card" style="background:#161616;border:1px solid #2a2a2a;border-radius:18px;padding:44px 42px">
-          <div>
-            <div style="font-family:'Inter',sans-serif;font-weight:900;letter-spacing:-0.03em;font-size:14px;color:#0d9488;margin-bottom:20px">03</div>
-            <h3 style="font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-0.02em;font-size:24px;margin:0 0 14px;color:#ffffff">데이터로 추적</h3>
-            <p style="font-size:15px;line-height:1.75;color:#a3a3a3;margin:0">회원 데이터가 쌓일수록 더 정확해지는 처방. 감이 아니라 기록으로 코칭합니다.</p>
-          </div>
-          <img class="shot" src="assets/data-report.png" alt="주차별 e1RM 변화와 처방 달성률을 정리한 코칭 리포트 화면" loading="lazy">
+        <div style="background:#161616;border:1px solid #2a2a2a;border-radius:18px;padding:44px 42px">
+          <div style="font-family:'Inter',sans-serif;font-weight:900;letter-spacing:-0.03em;font-size:14px;color:#0d9488;margin-bottom:20px">03</div>
+          <h3 style="font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-0.02em;font-size:24px;margin:0 0 14px;color:#ffffff">데이터로 추적</h3>
+          <p style="font-size:15px;line-height:1.75;color:#a3a3a3;margin:0;max-width:560px">블록 목표를 걸어두면 실제 수행 기록으로 달성 여부가 자동 판정됩니다. 감이 아니라 기록으로 코칭합니다.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ===== 앱 / 폰 목업 ===== -->
+  <!-- ===== 앱 기능 (실제 화면) ===== -->
   <div id="app" class="sect snap" style="background:#0a0a0a;padding:120px 40px;border-bottom:1px solid #1f1f1f;overflow:hidden">
-    <div class="app-grid">
-      <div data-reveal>
-        <div style="font-family:ui-monospace,monospace;font-size:12px;color:#737373;letter-spacing:0.08em;margin-bottom:16px">THE APP</div>
-        <h2 style="font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-0.025em;font-size:clamp(30px,4.4vw,50px);line-height:1.15;margin:0 0 18px;color:#ffffff">코칭이, 손 안에서<br>돌아갑니다</h2>
-        <p style="font-size:15px;color:#a3a3a3;line-height:1.75;margin:0">평가부터 프로그램, e1RM 추이와 주간 리포트까지 — 회원이 실제로 쥐고 쓰는 전용 앱. 훈련하는 그 순간에 필요한 화면만 담았습니다.</p>
+    <div style="max-width:1180px;margin:0 auto">
+      <!-- 폰 목업 (인터랙티브 개요) -->
+      <div class="app-grid" style="margin-bottom:96px">
+        <div data-reveal>
+          <div style="font-family:ui-monospace,monospace;font-size:12px;color:#737373;letter-spacing:0.08em;margin-bottom:16px">THE APP</div>
+          <h2 style="font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-0.025em;font-size:clamp(30px,4.4vw,50px);line-height:1.15;margin:0 0 18px;color:#ffffff">코칭이, 손 안에서<br>돌아갑니다</h2>
+          <p style="font-size:15px;color:#a3a3a3;line-height:1.75;margin:0">평가부터 프로그램, e1RM 추이와 주간 리포트까지 — 회원이 실제로 쥐고 쓰는 전용 앱. 훈련하는 그 순간에 필요한 화면만 담았습니다.</p>
+          <div class="app-tabs" id="appTabs">
+            <button class="app-tab on" data-view="dash">
+              <span class="app-tab-t"><span class="app-dot">1</span>선수 대시보드</span>
+              <span class="app-tab-d">삼대 기록과 체중 대비 지표, 최근 신기록이 한 화면에 쌓입니다.</span>
+            </button>
+            <button class="app-tab" data-view="video">
+              <span class="app-tab-t"><span class="app-dot">2</span>영상 폼 체크</span>
+              <span class="app-tab-d">회원이 올린 훈련 영상이 종목별로 정리되고, 코치가 폼을 보고 피드백합니다.</span>
+            </button>
+            <button class="app-tab" data-view="report">
+              <span class="app-tab-t"><span class="app-dot">3</span>주간 리포트</span>
+              <span class="app-tab-d">블록 목표 도달률과 3대 흐름·처방 이행률이 매주 리포트로 자동 정리됩니다.</span>
+            </button>
+          </div>
+        </div>
 
-        <div class="app-tabs" id="appTabs">
-          <button class="app-tab on" data-view="dash">
-            <span class="app-tab-t"><span class="app-dot">1</span>대시보드</span>
-            <span class="app-tab-d">블록 전체의 주간 볼륨과 강도(e1RM 토탈)를 한 화면에서 추적합니다.</span>
-          </button>
-          <button class="app-tab" data-view="e1rm">
-            <span class="app-tab-t"><span class="app-dot">2</span>e1RM 추이</span>
-            <span class="app-tab-d">스쿼트·벤치·데드의 주간 평균과 최고(peak) e1RM을 함께 봅니다.</span>
-          </button>
-          <button class="app-tab" data-view="report">
-            <span class="app-tab-t"><span class="app-dot">3</span>주간 리포트</span>
-            <span class="app-tab-d">최고 e1RM·볼륨·처방 이행률·블록 퀘스트가 매주 자동 정리됩니다.</span>
-          </button>
+        <div class="phone-wrap" data-reveal>
+          <div class="phone-fx"></div>
+          <div class="app-chip c1"><i></i>e1RM 자동 산출</div>
+          <div class="app-chip c2"><i></i>영상 폼 체크</div>
+          <div class="app-chip c3"><i></i>주간 리포트</div>
+          <div class="phone" id="phone">
+            <div class="phone-screen">
+              <div class="p-view on" data-view="dash" style="padding:0"><img class="p-shot" src="assets/shot-strength.png" alt="선수 대시보드 — 삼대 기록과 체중 대비 지표, 최근 신기록" loading="lazy"></div>
+              <div class="p-view" data-view="video" style="padding:0"><img class="p-shot" src="assets/shot-video.png" alt="영상 폼 체크 — 종목별로 정리된 훈련 영상과 코치 피드백" loading="lazy"></div>
+              <div class="p-view" data-view="report" style="padding:0"><img class="p-shot" src="assets/shot-report.png" alt="주간 리포트 — 블록 목표 도달률과 3대 흐름·처방 이행률" loading="lazy"></div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="phone-wrap" data-reveal>
-        <div class="phone-fx"></div>
-        <div class="app-chip c1"><i></i>e1RM 자동 산출</div>
-        <div class="app-chip c2"><i></i>영상 폼 체크</div>
-        <div class="app-chip c3"><i></i>주간 리포트</div>
-        <div class="phone" id="phone">
-          <div class="phone-notch"></div>
-          <div class="phone-screen">
-            <div class="p-status"><span>9:41</span><span>REFORTIS</span></div>
+      <!-- 실제 화면 상세 -->
+      <div data-reveal style="max-width:720px;margin:0 0 44px">
+        <div style="font-family:ui-monospace,monospace;font-size:12px;color:#2dd4bf;letter-spacing:0.08em;margin-bottom:14px">IN DETAIL</div>
+        <h2 style="font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-0.025em;font-size:clamp(26px,3.6vw,40px);line-height:1.18;margin:0;color:#ffffff">실제 앱 화면 그대로</h2>
+      </div>
 
-            <!-- 대시보드 : 전체 진행 — 주간 볼륨 & 강도 (삼대 합산) -->
-            <div class="p-view on" data-view="dash">
-              <div class="p-hd">OVERVIEW</div>
-              <div class="p-title">주간 볼륨 &amp; 강도</div>
-              <div class="p-kpi p-stat3">
-                <div class="p-stat"><div class="l">주간 볼륨</div><div class="v"><span data-count="20193" data-comma="1">0</span></div><div class="u">kg</div></div>
-                <div class="p-stat"><div class="l">이행률</div><div class="v" style="color:#3fb950"><span data-count="100">0</span><span style="font-size:10px">%</span></div><div class="u">61/57세트</div></div>
-                <div class="p-stat"><div class="l">3대 합계</div><div class="v"><span data-count="420">0</span></div><div class="u">kg e1RM</div></div>
-              </div>
-              <div class="p-card">
-                <div style="display:flex;gap:14px;justify-content:center;margin-bottom:6px">
-                  <span style="font-size:9.5px;color:#8b949e;display:flex;align-items:center;gap:5px"><i style="width:8px;height:8px;border:1.5px solid #e6edf3;border-radius:50%;box-sizing:border-box"></i>e1RM 토탈</span>
-                  <span style="font-size:9.5px;color:#8b949e;display:flex;align-items:center;gap:5px"><i style="width:8px;height:8px;background:#58a6ff;border-radius:50%"></i>주간 볼륨</span>
-                </div>
-                <svg class="p-chart2" viewBox="0 0 264 152">
-                  <line class="grid-l" x1="0" y1="8" x2="264" y2="8"></line>
-                  <line class="grid-l" x1="0" y1="70" x2="264" y2="70"></line>
-                  <line class="grid-l" x1="0" y1="132" x2="264" y2="132"></line>
-                  <rect x="6" y="70.0" width="18" height="62.0" rx="3" fill="#4f9dff"></rect>
-                  <rect x="35.25" y="46.1" width="18" height="85.9" rx="3" fill="#5a86f0"></rect>
-                  <rect x="64.5" y="47.0" width="18" height="85.0" rx="3" fill="#6f6fe0"></rect>
-                  <rect x="93.75" y="43.4" width="18" height="88.6" rx="3" fill="#8957e5"></rect>
-                  <rect x="123.0" y="34.6" width="18" height="97.4" rx="3" fill="#a24fd0"></rect>
-                  <rect x="152.25" y="12.4" width="18" height="119.6" rx="3" fill="#bc4b81"></rect>
-                  <rect x="181.5" y="9.8" width="18" height="122.2" rx="3" fill="#c9445f"></rect>
-                  <rect x="210.75" y="30.1" width="18" height="101.9" rx="3" fill="#d13f4a"></rect>
-                  <rect x="240.0" y="87.7" width="18" height="44.3" rx="3" fill="#da3633"></rect>
-                  <polyline fill="none" stroke="#e6edf3" stroke-width="2" stroke-dasharray="1.5 4" stroke-linecap="round" points="15,116.5 44.25,94.8 73.5,76.2 102.75,54.5 132,29.7 161.25,17.3 190.5,20.4 219.75,63.8 249,122.7"></polyline>
-                  <text class="p-axis" x="15" y="146" text-anchor="middle">W1</text>
-                  <text class="p-axis" x="73.5" y="146" text-anchor="middle">W3</text>
-                  <text class="p-axis" x="132" y="146" text-anchor="middle">W1</text>
-                  <text class="p-axis" x="190.5" y="146" text-anchor="middle">W3</text>
-                  <text class="p-axis" x="249" y="146" text-anchor="middle">W1</text>
-                </svg>
-              </div>
-            </div>
-
-            <!-- e1RM 추이 (SQ / BP / DL) -->
-            <div class="p-view" data-view="e1rm">
-              <div class="p-hd">STRENGTH</div>
-              <div class="p-title">e1RM 추이</div>
-              <div class="p-card">
-                <svg class="p-chart2" viewBox="0 0 264 152">
-                  <line class="grid-l" x1="0" y1="20" x2="264" y2="20"></line>
-                  <line class="grid-l" x1="0" y1="72" x2="264" y2="72"></line>
-                  <line class="grid-l" x1="0" y1="124" x2="264" y2="124"></line>
-                  <!-- DL amber -->
-                  <polyline fill="none" stroke="#e3b341" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="14,41.9 90,38.3 174,29.5 250,49.0"></polyline>
-                  <polyline fill="none" stroke="#e3b341" stroke-width="1.8" stroke-dasharray="1.5 3.5" stroke-linecap="round" points="14,29.5 90,27.7 174,18.9 250,20.6"></polyline>
-                  <!-- SQ blue -->
-                  <polyline fill="none" stroke="#58a6ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="14,112.7 90,110.9 174,107.4 250,119.8"></polyline>
-                  <polyline fill="none" stroke="#58a6ff" stroke-width="1.8" stroke-dasharray="1.5 3.5" stroke-linecap="round" points="14,102.1 90,96.8 174,95.0 250,95.0"></polyline>
-                  <!-- BP green -->
-                  <polyline fill="none" stroke="#3fb950" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="14,132.2 90,128.7 174,130.5 250,128.7"></polyline>
-                  <polyline fill="none" stroke="#3fb950" stroke-width="1.8" stroke-dasharray="1.5 3.5" stroke-linecap="round" points="14,126.9 90,125.1 174,125.1 250,125.1"></polyline>
-                  <text class="p-axis" x="14" y="146" text-anchor="middle">W1</text>
-                  <text class="p-axis" x="90" y="146" text-anchor="middle">W2</text>
-                  <text class="p-axis" x="174" y="146" text-anchor="middle">W3</text>
-                  <text class="p-axis" x="250" y="146" text-anchor="middle">W4</text>
-                </svg>
-                <div class="p-legend" style="justify-content:center">
-                  <span><i style="background:#58a6ff"></i>SQ</span>
-                  <span><i style="background:#3fb950"></i>BP</span>
-                  <span><i style="background:#e3b341"></i>DL</span>
-                </div>
-              </div>
-              <div class="p-cap">실선 = 주간 평균 e1RM · 점선 = 주간 최고(peak)</div>
-            </div>
-
-            <!-- 주간 리포트 (Block 1 - T W1) -->
-            <div class="p-view" data-view="report">
-              <div class="p-hd">WEEKLY REPORT</div>
-              <div class="p-title">주간 리포트</div>
-              <div class="p-repcard">
-                <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
-                  <b style="font-size:12.5px;color:#e6edf3">Block 1 · T W1</b>
-                  <span class="p-repbadge">발행됨</span>
-                </div>
-                <div class="p-repline"><b>Block 1 - T</b> 1주차 / 총 4주 — 3주 더 이어집니다</div>
-                <div class="p-repline">3대 최고 e1RM — <b>SQ 165 · BP 95 · DL 160</b> kg</div>
-                <div class="p-repline">주간 볼륨 <b>20,193 kg</b></div>
-                <div class="p-repline">처방 이행률 <b style="color:#3fb950">100%</b> (61/57세트) — 거의 완벽하게 따라와 주셨습니다</div>
-                <div class="p-repline">블록 퀘스트 — SQ 145×3 · BP 85×1 · DL 150×4</div>
-              </div>
-            </div>
-
-            <div class="p-tabbar" id="pTabbar">
-              <span class="act" data-view="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>홈</span>
-              <span data-view="e1rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,17 9,11 13,15 21,6"/></svg>추이</span>
-              <span data-view="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>리포트</span>
-            </div>
+      <!-- 쇼케이스 1 : 세션 → 대시보드 -->
+      <div class="feat-grid" style="display:grid;grid-template-columns:1.12fr 0.88fr;gap:52px;align-items:center;margin-bottom:28px">
+        <div data-reveal style="border:1px solid #23262b;border-radius:14px;overflow:hidden;background:#0d1117;box-shadow:0 30px 80px -34px rgba(0,0,0,.75)">
+          <div style="height:34px;background:#11151b;border-bottom:1px solid #1f242b;display:flex;align-items:center;gap:7px;padding:0 14px">
+            <span style="width:11px;height:11px;border-radius:50%;background:#2a2f36"></span><span style="width:11px;height:11px;border-radius:50%;background:#2a2f36"></span><span style="width:11px;height:11px;border-radius:50%;background:#2a2f36"></span>
           </div>
+          <img src="assets/shot-dashboard.png" alt="주간 볼륨·강도 그래프와 최근 신기록이 정리된 회원 대시보드" style="width:100%;display:block" loading="lazy">
+        </div>
+        <div data-reveal>
+          <h3 style="font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-0.02em;font-size:24px;margin:0 0 14px;color:#ffffff">세션을 기록하면,<br>대시보드가 됩니다</h3>
+          <p style="font-size:15px;line-height:1.75;color:#a3a3a3;margin:0 0 20px">세트·중량·RPE를 입력하면 주간 볼륨과 강도, e1RM 토탈, 신기록이 그 자리에서 정리됩니다. 따로 엑셀을 만들 필요가 없습니다.</p>
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <div style="font-size:14px;color:#d4d4d4;display:flex;gap:10px"><span style="color:#2dd4bf">·</span>RPE 기반 e1RM 자동 산출</div>
+            <div style="font-size:14px;color:#d4d4d4;display:flex;gap:10px"><span style="color:#2dd4bf">·</span>주간 볼륨 &amp; 강도, 블록 단위로 추적</div>
+            <div style="font-size:14px;color:#d4d4d4;display:flex;gap:10px"><span style="color:#2dd4bf">·</span>신기록 자동 감지 · 삼대 밸런스</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 쇼케이스 2 : 영상 저장 -->
+      <div class="feat-grid" style="display:grid;grid-template-columns:0.88fr 1.12fr;gap:52px;align-items:center;margin-bottom:56px">
+        <div data-reveal>
+          <h3 style="font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-0.02em;font-size:24px;margin:0 0 14px;color:#ffffff">영상으로 피드백하고,<br>안전하게 보관합니다</h3>
+          <p style="font-size:15px;line-height:1.75;color:#a3a3a3;margin:0 0 20px">회원이 올린 훈련 영상을 세션에 붙여 마킹하고 좌우로 비교합니다. 민감한 영상은 비공개로 보관하고 일정 기간 뒤 자동으로 지워집니다.</p>
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <div style="font-size:14px;color:#d4d4d4;display:flex;gap:10px"><span style="color:#2dd4bf">·</span>세션별 영상 업로드 · 이미지 마킹 · 좌우 비교</div>
+            <div style="font-size:14px;color:#d4d4d4;display:flex;gap:10px"><span style="color:#2dd4bf">·</span>비공개 보관 · 코치 피드백 1개월, 회원 영상 3개월 뒤 자동 삭제</div>
+          </div>
+        </div>
+        <div data-reveal style="border:1px solid #23262b;border-radius:14px;overflow:hidden;background:#0d1117;box-shadow:0 30px 80px -34px rgba(0,0,0,.75)">
+          <div style="height:34px;background:#11151b;border-bottom:1px solid #1f242b;display:flex;align-items:center;gap:7px;padding:0 14px">
+            <span style="width:11px;height:11px;border-radius:50%;background:#2a2f36"></span><span style="width:11px;height:11px;border-radius:50%;background:#2a2f36"></span><span style="width:11px;height:11px;border-radius:50%;background:#2a2f36"></span>
+          </div>
+          <img src="assets/shot-video.png" alt="세션별 피드백 영상 업로드와 자동 삭제 정책이 보이는 화면" style="width:100%;display:block" loading="lazy">
+        </div>
+      </div>
+
+      <!-- 쇼케이스 3 : 피드백 점검표 -->
+      <div class="feat-grid" style="display:grid;grid-template-columns:0.9fr 1.1fr;gap:52px;align-items:center;margin-bottom:28px">
+        <div data-reveal style="justify-self:center;max-width:320px;width:100%;border:1px solid #23262b;border-radius:16px;overflow:hidden;background:#0d1117;box-shadow:0 30px 80px -34px rgba(0,0,0,.75)">
+          <img src="assets/shot-checklist.png" alt="종목별 자세 점검 항목과 점수, 졸업 처리가 보이는 피드백 점검표" style="width:100%;display:block" loading="lazy">
+        </div>
+        <div data-reveal>
+          <h3 style="font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-0.02em;font-size:24px;margin:0 0 14px;color:#ffffff">자세를 점수로 관리하고,<br>해결되면 졸업</h3>
+          <p style="font-size:15px;line-height:1.75;color:#a3a3a3;margin:0 0 20px">종목마다 교정 포인트를 점검 항목으로 두고 10점 척도로 추적합니다. 좋아진 과제는 '졸업'으로 넘겨 평균에서 빼고, 성장 기록으로 남깁니다.</p>
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <div style="font-size:14px;color:#d4d4d4;display:flex;gap:10px"><span style="color:#2dd4bf">·</span>종목별 점검 항목 · 10점 척도 · 종합 점수</div>
+            <div style="font-size:14px;color:#d4d4d4;display:flex;gap:10px"><span style="color:#2dd4bf">·</span>교정 큐 메모 · 해결되면 졸업 처리</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 쇼케이스 4 : 커뮤니티 -->
+      <div class="feat-grid" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:52px;align-items:center;margin-bottom:56px">
+        <div data-reveal>
+          <h3 style="font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-0.02em;font-size:24px;margin:0 0 14px;color:#ffffff">혼자가 아니라,<br>같이 강해집니다</h3>
+          <p style="font-size:15px;line-height:1.75;color:#a3a3a3;margin:0 0 20px">회원들은 익명 닉네임으로 이번 달 성장률을 겨룹니다. 스쿼트·벤치·데드 종목별 랭킹이 동기를 만들고, 코치와는 1:1 대화로 따로 소통합니다.</p>
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <div style="font-size:14px;color:#d4d4d4;display:flex;gap:10px"><span style="color:#2dd4bf">·</span>익명 성장률 랭킹 (종목별)</div>
+            <div style="font-size:14px;color:#d4d4d4;display:flex;gap:10px"><span style="color:#2dd4bf">·</span>코치–회원 1:1 대화 · 게시판 · 소식</div>
+          </div>
+        </div>
+        <div data-reveal style="border:1px solid #23262b;border-radius:14px;overflow:hidden;background:#0d1117;box-shadow:0 30px 80px -34px rgba(0,0,0,.75)">
+          <div style="height:34px;background:#11151b;border-bottom:1px solid #1f242b;display:flex;align-items:center;gap:7px;padding:0 14px">
+            <span style="width:11px;height:11px;border-radius:50%;background:#2a2f36"></span><span style="width:11px;height:11px;border-radius:50%;background:#2a2f36"></span><span style="width:11px;height:11px;border-radius:50%;background:#2a2f36"></span>
+          </div>
+          <img src="assets/shot-community.png" alt="익명 닉네임으로 이번 달 성장률을 겨루는 커뮤니티 랭킹 화면" style="width:100%;display:block" loading="lazy">
+        </div>
+      </div>
+
+      <!-- 나머지 기능 -->
+      <div class="grid-2" data-stagger style="display:grid;grid-template-columns:repeat(2,1fr);gap:18px">
+        <div style="background:#161616;border:1px solid #2a2a2a;border-radius:16px;padding:28px 30px">
+          <h3 style="font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-0.01em;font-size:18px;margin:0 0 8px;color:#ffffff">주간 리포트 · 블락 결산</h3>
+          <p style="font-size:14px;line-height:1.7;color:#a3a3a3;margin:0">매주 자동 리포트와, 블록이 끝날 때 결산으로 정리합니다. 무엇이 늘었고 다음엔 뭘 바꿀지 한눈에.</p>
+        </div>
+        <div style="background:#161616;border:1px solid #2a2a2a;border-radius:16px;padding:28px 30px">
+          <h3 style="font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-0.01em;font-size:18px;margin:0 0 8px;color:#ffffff">바벨 궤적 추적</h3>
+          <p style="font-size:14px;line-height:1.7;color:#a3a3a3;margin:0">훈련 영상 위에 바의 궤적을 그려 흔들림과 효율을 눈으로 확인합니다. 종목 방향을 구별해 반복까지 자동으로 셉니다.</p>
+        </div>
+        <div style="background:#161616;border:1px solid #2a2a2a;border-radius:16px;padding:28px 30px">
+          <h3 style="font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-0.01em;font-size:18px;margin:0 0 8px;color:#ffffff">임상 평가 &amp; 재활 추적</h3>
+          <p style="font-size:14px;line-height:1.7;color:#a3a3a3;margin:0">레드/옐로 플래그, 통증 기전, ODI·LEFS 지표와 재활 단계를 함께 관리합니다. 통증을 피하지 않고 다룹니다.</p>
+        </div>
+        <div style="background:#161616;border:1px solid #2a2a2a;border-radius:16px;padding:28px 30px">
+          <h3 style="font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-0.01em;font-size:18px;margin:0 0 8px;color:#ffffff">대회 준비 · 게임데이</h3>
+          <p style="font-size:14px;line-height:1.7;color:#a3a3a3;margin:0">체급 조절 가이드부터 대회 당일 실시간 명단까지. 시합을 위한 준비를 앱 안에서 끝냅니다.</p>
         </div>
       </div>
     </div>
   </div>
 
   <!-- ===== 시네마틱 브레이크 ===== -->
-  <div class="snap" style="position:relative;height:min(560px,72vh);height:min(560px,72dvh);min-height:400px;overflow:hidden;border-bottom:1px solid #1f1f1f">
-    <div class="prx" data-speed="0.16" style="position:absolute;left:0;right:0;top:-13%;height:126%;overflow:hidden">
-      <img src="assets/coach-bench.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:65% 45%;animation:kenburns2 18s ease-in-out infinite alternate">
-    </div>
-    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0.75) 0%,rgba(10,10,10,0.25) 35%,rgba(10,10,10,0.75) 100%)"></div>
+  <div class="snap" style="position:relative;height:min(440px,58vh);height:min(440px,58dvh);min-height:340px;overflow:hidden;border-bottom:1px solid #1f1f1f;background:radial-gradient(90% 120% at 15% 50%,rgba(13,148,136,0.16),transparent 60%),linear-gradient(180deg,#0a0a0a,#0c1013)">
     <div class="px" style="position:relative;z-index:1;max-width:1320px;margin:0 auto;height:100%;padding:0 40px;display:flex;align-items:center">
-      <h2 data-reveal style="font-family:'Inter',sans-serif;font-weight:900;letter-spacing:-0.03em;font-size:clamp(34px,5vw,60px);line-height:1.12;color:#ffffff;margin:0;max-width:660px;text-wrap:pretty">설계한 대로, <br>결과가 쌓입니다.</h2>
+      <div>
+        <div data-reveal style="font-family:ui-monospace,monospace;font-size:12px;color:#2dd4bf;letter-spacing:0.12em;margin-bottom:18px">PRINCIPLE</div>
+        <h2 data-reveal style="font-family:'Inter',sans-serif;font-weight:900;letter-spacing:-0.03em;font-size:clamp(34px,5vw,60px);line-height:1.12;color:#ffffff;margin:0;max-width:680px;text-wrap:pretty">설계한 대로, <br>결과가 쌓입니다.</h2>
+      </div>
     </div>
   </div>
 
@@ -382,11 +384,11 @@
       <div style="margin-bottom:32px">
         <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#525252;margin-bottom:14px">CAREER</div>
         <div style="display:flex;flex-direction:column;gap:10px">
-          <div style="display:flex;gap:12px;font-size:14.5px;color:#d4d4d4;line-height:1.6"><span style="color:#525252;flex:none">·</span>前 DR.STRENGTH 코치</div>
-          <div style="display:flex;gap:12px;font-size:14.5px;color:#d4d4d4;line-height:1.6"><span style="color:#525252;flex:none">·</span>前 TEAM ANT Online Coaching 코치</div>
-          <div style="display:flex;gap:12px;font-size:14.5px;color:#d4d4d4;line-height:1.6"><span style="color:#525252;flex:none">·</span>前 Basic for Strength 코치</div>
-          <div style="display:flex;gap:12px;font-size:14.5px;color:#d4d4d4;line-height:1.6"><span style="color:#525252;flex:none">·</span>前 서울준신경외과의원 근무</div>
-          <div style="display:flex;gap:12px;font-size:14.5px;color:#d4d4d4;line-height:1.6"><span style="color:#525252;flex:none">·</span>現 퍼스트 피지오짐 오송 근무</div>
+          <div style="display:flex;gap:12px;font-size:14.5px;color:#d4d4d4;line-height:1.6"><span style="color:#525252;flex:none">·</span>DR.STRENGTH 코치</div>
+          <div style="display:flex;gap:12px;font-size:14.5px;color:#d4d4d4;line-height:1.6"><span style="color:#525252;flex:none">·</span>TEAM ANT Online Coaching 코치</div>
+          <div style="display:flex;gap:12px;font-size:14.5px;color:#d4d4d4;line-height:1.6"><span style="color:#525252;flex:none">·</span>Basic for Strength 코치</div>
+          <div style="display:flex;gap:12px;font-size:14.5px;color:#d4d4d4;line-height:1.6"><span style="color:#525252;flex:none">·</span>서울준신경외과의원 근무</div>
+          <div style="display:flex;gap:12px;font-size:14.5px;color:#d4d4d4;line-height:1.6"><span style="color:#2dd4bf;flex:none">·</span>퍼스트 피지오짐 오송 재직 중</div>
         </div>
       </div>
 
@@ -475,75 +477,6 @@
           <figcaption style="font-size:12.5px;color:#737373;margin-top:12px;text-align:center">AFTER · 7월 22일 · 200kg</figcaption>
         </figure>
       </div>
-    </div>
-  </div>
-
-  <!-- ===== 데이터 대시보드 쇼케이스 ===== -->
-  <div id="data" class="sect screen snap" style="padding:112px 40px;background:#0a0a0a;border-bottom:1px solid #1f1f1f">
-    <div style="max-width:1180px;margin:0 auto">
-      <div class="sect-head" data-reveal style="text-align:center;max-width:680px;margin:0 auto 56px">
-        <div style="font-family:ui-monospace,monospace;font-size:12px;color:#2dd4bf;letter-spacing:0.08em;margin-bottom:14px">DATA-DRIVEN</div>
-        <h2 style="font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-0.025em;font-size:clamp(32px,4.6vw,54px);line-height:1.15;margin:0 0 18px;color:#ffffff">감(感)이 아니라 데이터로</h2>
-        <p style="font-size:15px;color:#a3a3a3;line-height:1.7;margin:0">주간 볼륨·강도, RPE 기반 e1RM, 삼대 성장까지 — 매 세션이 그래프로 쌓입니다.</p>
-      </div>
-
-      <div data-reveal style="background:linear-gradient(180deg,#121417,#0d0f11);border:1px solid #23262b;border-radius:20px;padding:clamp(20px,3vw,34px);box-shadow:0 30px 80px -30px rgba(0,0,0,.7)">
-        <div style="display:grid;grid-template-columns:1.55fr 1fr;gap:28px;align-items:stretch" class="data-grid">
-          <!-- 콤보 차트 -->
-          <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px">
-              <div style="font-family:'Inter',sans-serif;font-weight:700;font-size:15px;color:#e6edf3">주간 볼륨 &amp; 강도 (8주 블록)</div>
-              <div style="display:flex;gap:14px">
-                <span style="font-size:11px;color:#8b949e;display:flex;align-items:center;gap:5px"><i style="width:9px;height:9px;background:#38bdf8;border-radius:2px"></i>볼륨</span>
-                <span style="font-size:11px;color:#8b949e;display:flex;align-items:center;gap:5px"><i style="width:9px;height:9px;border:1.5px solid #e6edf3;border-radius:50%;box-sizing:border-box"></i>e1RM</span>
-              </div>
-            </div>
-            <svg viewBox="0 0 560 300" style="width:100%;height:auto;display:block">
-              <defs>
-                <linearGradient id="dvBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc8f5"/><stop offset="1" stop-color="#0d9488"/></linearGradient>
-                <linearGradient id="dvArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(230,237,243,.16)"/><stop offset="1" stop-color="rgba(230,237,243,0)"/></linearGradient>
-              </defs>
-              <line x1="40" y1="30" x2="540" y2="30" stroke="#20242a"/><line x1="40" y1="145" x2="540" y2="145" stroke="#20242a"/><line x1="40" y1="260" x2="540" y2="260" stroke="#2b3038"/>
-              <g>
-                <rect x="54"  y="146" width="34" height="114" rx="4" fill="url(#dvBar)"/>
-                <rect x="116" y="128" width="34" height="132" rx="4" fill="url(#dvBar)"/>
-                <rect x="179" y="110" width="34" height="150" rx="4" fill="url(#dvBar)"/>
-                <rect x="242" y="95"  width="34" height="165" rx="4" fill="url(#dvBar)"/>
-                <rect x="304" y="77"  width="34" height="183" rx="4" fill="url(#dvBar)"/>
-                <rect x="367" y="115" width="34" height="145" rx="4" fill="url(#dvBar)"/>
-                <rect x="429" y="66"  width="34" height="194" rx="4" fill="url(#dvBar)"/>
-                <rect x="492" y="84"  width="34" height="176" rx="4" fill="url(#dvBar)"/>
-              </g>
-              <path d="M71,168 134,150 196,135 259,121 321,108 384,119 446,95 509,84 L509,260 71,260 Z" fill="url(#dvArea)"/>
-              <polyline class="dv-line" fill="none" stroke="#e6edf3" stroke-width="2.4" stroke-dasharray="2 5" stroke-linecap="round" stroke-linejoin="round" points="71,168 134,150 196,135 259,121 321,108 384,119 446,95 509,84"/>
-              <g fill="#e6edf3">
-                <circle cx="71" cy="168" r="3"/><circle cx="196" cy="135" r="3"/><circle cx="321" cy="108" r="3"/><circle cx="446" cy="95" r="3"/><circle cx="509" cy="84" r="3.4"/>
-              </g>
-              <g fill="#586069" font-size="12" font-family="ui-monospace,monospace" text-anchor="middle">
-                <text x="71" y="282">W1</text><text x="196" y="282">W3</text><text x="321" y="282">W5</text><text x="446" y="282">W7</text><text x="509" y="282">W8</text>
-              </g>
-            </svg>
-          </div>
-          <!-- KPI + 삼대 -->
-          <div style="display:flex;flex-direction:column;gap:14px">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-              <div style="background:#0d1117;border:1px solid #21262d;border-radius:12px;padding:16px"><div style="font-size:11px;color:#8b949e;margin-bottom:6px">3대 성장</div><div style="font-family:'Inter',sans-serif;font-size:26px;font-weight:800;color:#3fb950">+<span data-count="62">62</span><span style="font-size:14px;color:#8b949e">kg</span></div></div>
-              <div style="background:#0d1117;border:1px solid #21262d;border-radius:12px;padding:16px"><div style="font-size:11px;color:#8b949e;margin-bottom:6px">이행률</div><div style="font-family:'Inter',sans-serif;font-size:26px;font-weight:800;color:#e6edf3"><span data-count="98">98</span><span style="font-size:14px;color:#8b949e">%</span></div></div>
-              <div style="background:#0d1117;border:1px solid #21262d;border-radius:12px;padding:16px"><div style="font-size:11px;color:#8b949e;margin-bottom:6px">주간 볼륨</div><div style="font-family:'Inter',sans-serif;font-size:26px;font-weight:800;color:#38bdf8"><span data-count="20">20</span><span style="font-size:14px;color:#8b949e">t</span></div></div>
-              <div style="background:#0d1117;border:1px solid #21262d;border-radius:12px;padding:16px"><div style="font-size:11px;color:#8b949e;margin-bottom:6px">프로그램</div><div style="font-family:'Inter',sans-serif;font-size:26px;font-weight:800;color:#e6edf3"><span data-count="6">6</span><span style="font-size:14px;color:#8b949e">주</span></div></div>
-            </div>
-            <div style="background:#0d1117;border:1px solid #21262d;border-radius:12px;padding:16px;flex:1">
-              <div style="font-size:12px;color:#8b949e;margin-bottom:14px">삼대 1RM · 시작 → 현재</div>
-              <div style="display:flex;flex-direction:column;gap:14px" class="dv-tri">
-                <div><div style="display:flex;justify-content:space-between;font-size:12px;color:#c9d1d9;margin-bottom:5px"><span>스쿼트</span><span><span style="color:#586069">180</span> → <b style="color:#2dd4bf">210kg</b></span></div><div style="height:8px;background:#161b22;border-radius:5px;overflow:hidden"><div style="height:100%;width:0;background:linear-gradient(90deg,#2dd4bf,#38bdf8);border-radius:5px;transition:width 1.1s cubic-bezier(.16,1,.3,1)" data-w="88"></div></div></div>
-                <div><div style="display:flex;justify-content:space-between;font-size:12px;color:#c9d1d9;margin-bottom:5px"><span>벤치프레스</span><span><span style="color:#586069">115</span> → <b style="color:#38bdf8">130kg</b></span></div><div style="height:8px;background:#161b22;border-radius:5px;overflow:hidden"><div style="height:100%;width:0;background:linear-gradient(90deg,#2dd4bf,#38bdf8);border-radius:5px;transition:width 1.1s .12s cubic-bezier(.16,1,.3,1)" data-w="66"></div></div></div>
-                <div><div style="display:flex;justify-content:space-between;font-size:12px;color:#c9d1d9;margin-bottom:5px"><span>데드리프트</span><span><span style="color:#586069">220</span> → <b style="color:#818cf8">237kg</b></span></div><div style="height:8px;background:#161b22;border-radius:5px;overflow:hidden"><div style="height:100%;width:0;background:linear-gradient(90deg,#818cf8,#38bdf8);border-radius:5px;transition:width 1.1s .24s cubic-bezier(.16,1,.3,1)" data-w="100"></div></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <p style="text-align:center;font-size:12px;color:#525252;margin:18px 0 0">* 실제 REFORTIS 대시보드에서 뽑은 예시 데이터입니다.</p>
     </div>
   </div>
 
@@ -899,7 +832,7 @@
 
   // ===== 앱 폰 목업: 탭 전환 + 자동 순환 + 게이지 =====
   (function () {
-    var order = ['dash', 'e1rm', 'report'];
+    var order = ['dash', 'video', 'report'];
     var views = document.querySelectorAll('.p-view');
     var tabs = document.querySelectorAll('#appTabs .app-tab');
     var barTabs = document.querySelectorAll('#pTabbar span');
